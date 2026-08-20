@@ -3,7 +3,6 @@ using System.Diagnostics;
 using System.Threading;
 using Coypu.Actions;
 using Coypu.Queries;
-using OpenQA.Selenium;
 
 namespace Coypu.Timing
 {
@@ -63,11 +62,6 @@ namespace Coypu.Timing
                 {
                     throw;
                 }
-                catch (UnhandledAlertException)
-                {
-                    // Could come from anywhere. Throw straight up rather than retrying as requires user interaction.
-                    throw;
-                }
                 catch (FinderException ex)
                 {
                     if (TimeoutReached(stopWatch, Timeout(query), interval))
@@ -77,6 +71,11 @@ namespace Coypu.Timing
                 }
                 catch (Exception ex)
                 {
+                    // An unhandled alert could come from anywhere. Throw straight up rather than retrying as it
+                    // requires user interaction. Matched by name so that Coypu does not reference Selenium.
+                    if (ex.GetType().FullName == "OpenQA.Selenium.UnhandledAlertException")
+                        throw;
+
                     MarkAsStale(query);
                     if (TimeoutReached(stopWatch, Timeout(query), interval))
                         throw ex;

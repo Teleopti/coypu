@@ -11,6 +11,10 @@ Coypu is on Nuget:
 
     PM> Install-Package Coypu
 
+The Selenium WebDriver driver lives in a separate package. Playwright users do not need it:
+
+    PM> Install-Package Coypu.Selenium
+
 NUnit matchers (e.g. `Assert.That(browserSession, Shows.Content("Hello world"));`) are in a separate package:
 
     PM> Install-Package Coypu.NUnit
@@ -86,16 +90,16 @@ Coypu drivers implement the `Coypu.Driver` interface and read the `SessionConfig
 Choose your driver/browser combination like so:
 
 ```c#
-sessionConfiguration.Driver = typeof (Coypu.Drivers.Selenium.SeleniumWebDriver);
+sessionConfiguration.Driver = typeof (Coypu.Drivers.Playwright.PlaywrightDriver);
 sessionConfiguration.Browser = Drivers.Browser.Firefox;
 ```
 
-These settings are the default configuration.
+These settings are the default configuration. To drive Selenium instead, add the `Coypu.Selenium` package and use `typeof (Coypu.Drivers.Selenium.SeleniumWebDriver)`.
 
 If you want to configure these at runtime you could replace the following strings with strings read from your environment / configuration:
 
 ```c#
-sessionConfiguration.Driver = Type.GetType("Coypu.Drivers.Selenium.SeleniumWebDriver, Coypu");
+sessionConfiguration.Driver = Type.GetType("Coypu.Drivers.Selenium.SeleniumWebDriver, Coypu.Selenium");
 sessionConfiguration.Browser = Drivers.Browser.Parse("firefox");
 ```
 
@@ -115,7 +119,7 @@ Selenium only supports headless for Chrome, Edge and Firefox. IE and Safari are 
 
 Coypu v4.1.0 adds a driver for the Playwright framework. Playwright is a modern automation framework from Microsoft that is faster and more reliable than Selenium. Playwright supports Chrome, Edge, Firefox and Webkit (Safari).
 
-The playwright driver will become the default driver for Coypu in the next major release.
+The Playwright driver is now the default driver.
 
 [A note on what Playwright means for Coypu](#a-note-on-playwright)
 
@@ -146,7 +150,7 @@ More on these options: https://playwright.dev/dotnet/docs/browsers
 
 `Coypu.Drivers.Selenium.SeleniumWebDriver` tracks the latest version of WebDriver and supports Chrome (fastest), Firefox, Edge and IE (slowest) as the browser. Any other Selenium implementation of RemoteWebDriver can be configured by subclassing `SeleniumWebDriver` and passing an instance of RemoteWebDriver to the base constructor.
 
-The Selenium Driver is included in the Coypu package.
+The Selenium driver ships in the separate `Coypu.Selenium` package, so that Playwright users do not take a dependency on Selenium. Add `Coypu.Selenium` to your project to use it. Note that it requires Selenium.WebDriver 4.44.0 or later, which renamed its assembly from `WebDriver.dll` to `Selenium.WebDriver.dll`.
 
 ### Chrome
 You will need the chromedriver.exe on your PATH or in the bin of your test project. We recommend adding the nuget package `Selenium.WebDriver.ChromeDriver` to your project.

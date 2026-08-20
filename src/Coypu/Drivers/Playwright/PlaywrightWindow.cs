@@ -1,5 +1,4 @@
 using System;
-using OpenQA.Selenium;
 using Microsoft.Playwright;
 using System.Linq;
 

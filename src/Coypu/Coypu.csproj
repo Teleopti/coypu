@@ -9,7 +9,7 @@
     <PackageId>Coypu</PackageId>
     <Version>4.2.0</Version>
     <Description>A robust wrapper for browser automation on the .NET platform for Selenium WebDriver or Microsoft Playwright that eases automating ajax-heavy websites and reduces coupling to the HTML, CSS &amp; JS.
-This package includes the Coypu 4 framework assembly, which should be referenced by your tests.
+This package includes the Coypu framework assembly, which should be referenced by your tests. It drives browsers with Microsoft Playwright; to drive Selenium WebDriver instead, add the Coypu.Selenium package.
 
 Supported platforms:
 - .NET 6+</Description>
@@ -37,6 +37,5 @@ Supported platforms:
   <ItemGroup>
     <PackageReference Include="Microsoft.Playwright" Version="1.40.0" />
     <PackageReference Include="Microsoft.SourceLink.GitHub" Version="1.0.0" PrivateAssets="All" />
-    <PackageReference Include="Selenium.WebDriver" Version="[4.47.0,5)" />
   </ItemGroup>
 </Project>

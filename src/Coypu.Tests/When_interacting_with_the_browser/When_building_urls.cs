@@ -1,4 +1,6 @@
-﻿using NUnit.Framework;
+﻿using Coypu.Drivers.Playwright;
+using Coypu.Drivers.Selenium;
+using NUnit.Framework;
 
 namespace Coypu.Tests.When_interacting_with_the_browser
 {
@@ -51,9 +53,20 @@ namespace Coypu.Tests.When_interacting_with_the_browser
         [Test]
         public void It_handles_basic_auth_provided_in_the_host()
         {
+            SessionConfiguration.Driver = typeof(SeleniumWebDriver);
             SessionConfiguration.AppHost = "http://someone:example@im.theho.st";
             Assert.That(fullyQualifiedUrlBuilder.GetFullyQualifiedUrl("visit/me", SessionConfiguration),
                         Is.EqualTo("http://someone:example@im.theho.st/visit/me"));
+        }
+
+        [Test]
+        public void It_strips_basic_auth_from_the_host_for_playwright()
+        {
+            // PlaywrightDriver implements basic auth via the Authorization header instead
+            SessionConfiguration.Driver = typeof(PlaywrightDriver);
+            SessionConfiguration.AppHost = "http://someone:example@im.theho.st";
+            Assert.That(fullyQualifiedUrlBuilder.GetFullyQualifiedUrl("visit/me", SessionConfiguration),
+                        Is.EqualTo("http://im.theho.st/visit/me"));
         }
 
         [Test]

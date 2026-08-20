@@ -1,5 +1,5 @@
 ﻿using System;
-using Coypu.Drivers.Selenium;
+using Coypu.Drivers.Playwright;
 
 namespace Coypu
 {
@@ -22,7 +22,7 @@ namespace Coypu
             Port = DEFAULT_PORT;
             SSL = false;
             Browser = Drivers.Browser.Firefox;
-            Driver = typeof(SeleniumWebDriver);
+            Driver = typeof(PlaywrightDriver);
             Headless = true;
         }
 
@@ -40,7 +40,7 @@ namespace Coypu
 
         /// <summary>
         /// <para>Specifies the driver you would like to use to control the browser</para>
-        /// <para>Default: SeleniumWebDriver</para>
+        /// <para>Default: PlaywrightDriver. Use SeleniumWebDriver from the Coypu.Selenium package to drive Selenium.</para>
         /// </summary>
         public Type Driver { get; set; }
 

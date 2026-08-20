@@ -32,7 +32,7 @@ namespace Coypu.Drivers.Selenium
                 foreach (var windowHandle in _webDriver.WindowHandles)
                 {
                     _seleniumWindowManager.SwitchToWindow(windowHandle);
-                    if (options.TextPrecisionExact)
+                    if (options.TextPrecision == TextPrecision.Exact)
                     {
                         if (ExactMatch(titleOrName, windowHandle))
                             matchingWindowHandles.Add(windowHandle);
